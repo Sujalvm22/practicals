@@ -1,0 +1,270 @@
+Practical 1 : Design a simple linear neural network model.
+x=float(input("Enter value of x:")) 
+w=float(input("Enter value of weight w:")) 
+b=float(input("Enter value of bias b:"))
+net = w*x+b 
+if(net<0):
+out=0 
+elif((net>=0)&(net<=1)):
+out =net 
+else:
+out=1 
+print("net=",net) 
+print("output=",out)
+
+Practical 2 : Calculate the output of neural net using both binary and bipolar sigmoidal function. 
+For the network shown in the figure 1, calculate the net input to output neuron.
+Solution :The given neural net consist of three input neurons and one output neuron. The 
+inputs and weight are
+[x1, x2, x3] = [0.3, 0.5, 0.6]
+[w1, w2, w3] = [0.2, 0.1, -0.3]
+The net input can be calculated as
+Yin = x1w1+x2w2+x3w3
+= 0.3*0.2+0.5*0.1+0.6*(-0.3)
+= -0.07
+Code :
+x=[0.3, 0.5, 0.6]
+w=[0.2, 0.1,-0.3]
+y=0
+for i in range(0,len(x)): 
+y=y+x[i]*w[i]
+print("x:",x)
+print("w:",w) 
+print("y:",round(y,3))
+
+
+3. Calculate the net input for the network shown in Figure 2 with bias included in the 
+network.
+Solution: The given net consists of two input neurons, a bias and an output neuron. The 
+inputs are
+[x1, X2] = [0.2, 0.6] and the weights are [w1, w2] =[0.3, 0.7]. Since the bias is included b =
+0.45 and bias input xo is equal to 1, the net input is calculated as 
+Yin= b+x1W1 +X2W2
+= 0.45 + 0.2 X 0.3 + 0.6 X 0.7
+= 0.45 + 0.06 + 0.42 = 0.93
+Therefore ym = 0.93 is the net input.
+Code :
+x=[0.2, 0.6]
+w=[0.3, 0.7]
+y=0 
+b=0.45
+for i in range(0,len(x)): 
+y=y+x[i]*w[i]
+y=y+b 
+print("x:",x)
+print("w:",w) 
+print("y:",round(y,3))
+
+6.
+The Hebbian Learning Rule is a learning rule that specifies how much the weight of the 
+connection between two units should be increased or decreased in proportion to the product of 
+their activation. The rule builds on Hebbs's 1949 learning rule which states that the connections 
+between two neurons might be strengthened if the neurons fire simultaneously. The Hebbian 
+Rule works well as long as all the input patterns are orthogonal or uncorrelated. The 
+requirement of orthogonality places serious limitations on the Hebbian Learning Rule. A more 
+powerful learning rule is the delta rule, which utilizes the discrepancy between the desired and 
+actual output of each output unit to change the weights feeding into it.
+Hebb’s rule with an analogy. Psychology and neuroscience
+Hebb’s rule or Hebb’s law or Hebbian theory is fundamental to understand the relationship 
+between psychology and neuroscience. To approach it we will go back to the original work of 
+Donald O. Hebb and, later on, we will explain it through an analogy that will facilitate our 
+understanding.
+Donald Hebb is the creator of the most mentioned ‘principle’ in psychobiology, or behavioural 
+neuroscience.From the so-called Hebb’s law, or Hebb’s rule of the Hebbian learning (Hebb 
+learning rule).We will see it through an analogy by the end of this post.
+Donald O. Hebb and his contribution
+Donald Olding Hebb (1904-1985) was a Canadian psychologist pioneer of neuropsychology 
+(of the study of the relationship between psychology and neuroscience).
+The Hebb’s principle or Hebb’s rule
+Hebb says that “when the axon of a cell A is close enough to excite a B cell and takes part on 
+its activation in a repetitive and persistent way, some type of growth process or metabolic 
+change takes place in one or both cells, so that increases the efficiency of cell A in the activation 
+of B “.
+‘neurons that fire together wire together’
+It is customary to be summarized as “neurons that fire together wire together”.That is, the 
+simultaneous activation of nearby neurons leads to an increase in the strength of synaptic 
+connection between them.
+It is important to note that the neurons must be previously connected, sufficiently close to one 
+another, so that the synapse can be reinforced.
+, Hebb's principle can be described as a method of determining how to alter the weights between 
+model neurons. The weight between two neurons increases if the two neurons activate 
+simultaneously, and reduces if they activate separately. Nodes that tend to be either both 
+positive or both negative at the same time have strong positive weights, while those that tend 
+to be opposite have strong negative weights.
+#first pattern 
+x1=[1,1,1,-1,1,-1,1,1,1]
+#second pattern 
+x2=[1,1,1,1,-1,1,1,1,1]
+#initialize bais value 
+b=0
+#define target 
+y0=1
+y1=-1 
+wtold=[0,0,0,0,0,0,0,0,0]
+print("First input with target =1") 
+for i in range(0,9):
+wtold[i]=wtold[i]+x1[i]*y0 
+b=b+y0
+print("new wt =", wtold) 
+print("Bias value",b)
+print("Second input with target =-1") 
+for i in range(0,9):
+wtold[i]=wtold[i]+x2[i]*y1 
+b=b+y1
+print("new wt =", wtold) 
+print("Bias value",b)
+
+
+Practical 7: Write a program to implement of delta rule. 
+#supervised learning
+import numpy as np 
+import time
+np.set_printoptions(precision=2) 
+x=np.zeros((3,)) 
+weights=np.zeros((3,)) 
+desired=np.zeros((3,)) 
+actual=np.zeros((3,))
+for i in range(0,3): 
+x[i]=float(input("Initial inputs:"))
+#1 1 1
+for i in range(0,3): 
+weights[i]=float(input("Initial weights:"))
+#1 1 1
+for i in range(0,3): 
+desired[i]=float(input("Desired output:"))
+#5 10 20
+a=float(input("Enter learning rate:")) 
+#1
+actual=x*weights 
+print("actual",actual) 
+print("desired",desired)
+while True:
+if np.array_equal(desired,actual): 
+break #no change
+else:
+for i in range(0,3):
+weights[i]=weights[i]+a*(desired[i]-actual[i]) 
+# w0-5, w1-10 w2-20
+actual=x*weights 
+print("weights",weights) 
+print("actual",actual) 
+print("desired",desired)
+print("*"*30) 
+print("Final output")
+print("Corrected weights",weights) 
+print("actual",actual) 
+print("desired",desired)
+
+
+
+9.Line Separation
+import numpy as np
+import matplotlib.pyplot as plt
+def create_distance_function(a, b, c): 
+""" 0 = ax + by + c """
+def distance(x, y):
+""" returns tuple (d, pos) 
+d is the distance
+If pos == -1 point is below the line, 
+0 on the line and +1 if above the line
+"""
+nom = a * x + b * y + c 
+if nom == 0:
+pos = 0
+elif (nom<0 and b<0) or (nom>0 and b>0): 
+pos = -1
+else:
+pos = 1
+return (np.absolute(nom) / np.sqrt( a ** 2 + b ** 2), pos) 
+return distance
+points = [ (3.5, 1.8), (1.1, 3.9) ]
+fig, ax = plt.subplots() 
+ax.set_xlabel("sweetness") 
+ax.set_ylabel("sourness") 
+ax.set_xlim([-1, 6])
+ax.set_ylim([-1, 8])
+X = np.arange(-0.5, 5, 0.1)
+colors = ["r", ""] # for the samples 
+size = 10
+for (index, (x, y)) in enumerate(points): 
+if index== 0:
+ax.plot(x, y, "o", color="darkorange", markersize=size) 
+else:
+ax.plot(x, y, "oy", markersize=size) 
+step = 0.05
+for x in np.arange(0, 1+step, step):
+slope = np.tan(np.arccos(x))
+dist4line1 = create_distance_function(slope, -1, 0) 
+#print("x: ", x, "slope: ", slope)
+Y = slope * X
+results = []
+for point in points: 
+results.append(dist4line1(*point))
+#print(slope, results)
+if (results[0][1] != results[1][1]): 
+ax.plot(X, Y, "g-")
+else:
+ax.plot(X, Y, "r-") 
+plt.show()
+
+
+Practical 10: Membership and Identity operators in, not in.
+# Python program to illustrate
+# Finding common member in list 
+# without using 'in' operator
+# Define a function() that takes two lists 
+def overlapping(list1,list2):
+c=0 
+d=0
+for i in list1:
+c+=1
+for i in list2:
+d+=1
+for i in range(0,c):
+for j in range(0,d):
+if(list1[i]==list2[j]):
+return 1
+return 0 
+list1=[1,2,3,4,5]
+list2=[6,7,8,9]
+if(overlapping(list1,list2)): 
+print("overlapping")
+else:
+print("not overlapping")
+# Python program to illustrate
+# Finding common member in list 
+# without using 'in' operator
+# Define a function() that takes two lists 
+def overlapping(list1,list2):
+c=0 
+d=0
+for i in list1:
+c+=1
+for i in list2:
+d+=1
+for i in range(0,c):
+for j in range(0,d):
+if(list1[i]==list2[j]):
+return 1
+return 0 
+list1=[1,2,3,4,5]
+list2=[6,7,8,9]
+if(overlapping(list1,list2)): 
+print("overlapping")
+else:
+print("not overlapping")
+Practical 8b: Membership and Identity Operators is, is not 
+# Python program to illustrate the use
+# of 'is' identity operator 
+x = 5
+if (type(x) is int):
+print ("true")
+else:
+print ("false")
+# Python program to illustrate the 
+# use of 'is not' identity operator
+x = 5.2
+if (type(x) is not int):
+print ("true")
+else:
+print ("false")
